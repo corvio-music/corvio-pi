@@ -52,7 +52,7 @@ jobs:
       - name: Pack
         run: |
           mkdir pack && cp target/release/corvio-dj LICENSE crates/corvio-app/assets/licences.txt apps/corvio-dj/icon.png pack/
-          git rev-parse HEAD > pack/commit.txt
+          git -c safe.directory="$PWD" rev-parse HEAD > pack/commit.txt
           tar -C pack -czf corvio-dj-pi-arm64.tar.gz .
           sha256sum corvio-dj-pi-arm64.tar.gz | tee corvio-dj-pi-arm64.tar.gz.sha256
           ldd target/release/corvio-dj
@@ -60,13 +60,36 @@ jobs:
         with:
           name: corvio-dj-pi-arm64
           path: corvio-dj-pi-arm64.tar.gz*
+  tests:
+    runs-on: ubuntu-24.04-arm
+    container: debian:trixie
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates curl git build-essential pkg-config cmake \
+            libasound2-dev libxkbcommon-dev libwayland-dev libx11-dev libxcb1-dev mesa-vulkan-drivers fontconfig fonts-dejavu-core
+          curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain 1.96.1
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - uses: actions/checkout@v4
+        with:
+          repository: pranavshantagiri/corvio-dj
+          ref: ${{ inputs.ref || 'main' }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: pi-tests
+          cache-on-failure: true
       - name: Test the core
         run: cargo test --locked -p corvio-core
       - name: Draw it on small screens
         if: success() || failure()
         env:
-          CORVIO_STEPS: "dj;size:1280,720;wait:1;shot:1280x720;size:1024,600;wait:1;shot:1024x600;size:800,480;wait:1;shot:800x480"
-        run: cargo test --locked -p corvio-app look::look -- --exact --ignored --nocapture
+          CORVIO_STEPS: "dj;music:${{ github.workspace }}/demo;wait:1;size:1280,720;wait:1;shot:1280x720;size:1024,600;wait:1;shot:1024x600;size:800,480;wait:1;shot:800x480"
+        run: cargo test --locked -p corvio-app --lib look::look -- --exact --ignored --nocapture
       - uses: actions/upload-artifact@v4
         if: success() || failure()
         with:
@@ -74,4 +97,4 @@ jobs:
           path: target/look/*.png
       - name: Test the screens
         if: success() || failure()
-        run: cargo test --locked -p corvio-app -- --test-threads=1
+        run: cargo test --locked -p corvio-app --lib -- --test-threads=1

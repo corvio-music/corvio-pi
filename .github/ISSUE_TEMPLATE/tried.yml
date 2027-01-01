@@ -1,0 +1,30 @@
+name: I tried it
+description: On a Pi, whether it worked or not
+labels: [tried]
+body:
+  - type: input
+    id: pi
+    attributes:
+      label: Which Pi, and how much memory?
+      placeholder: Pi 5, 4 GB
+    validations:
+      required: true
+  - type: textarea
+    id: parts
+    attributes:
+      label: Screen, controller, sound card, power supply
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What worked, and what did not?
+      description: Reports are public, so leave out anything private.
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: If you can
+      description: "What these print while two songs play: cat /etc/os-release | head -3, vcgencmd measure_temp, vcgencmd get_throttled, aplay -l"
+      render: text

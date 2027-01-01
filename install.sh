@@ -29,6 +29,7 @@ esac
 [ "$(id -u)" -ne 0 ] || stop "Run it without sudo. It asks when it needs to."
 [ "$(dpkg --print-architecture 2>/dev/null)" = arm64 ] ||
   stop "This needs the 64-bit Raspberry Pi OS (arm64)."
+# shellcheck source=/dev/null
 version=$(. /etc/os-release && say "${VERSION_ID:-0}")
 [ "${version%%.*}" -ge 13 ] 2>/dev/null ||
   stop "This needs Raspberry Pi OS based on Debian 13 (Trixie) or newer."

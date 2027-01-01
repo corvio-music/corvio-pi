@@ -1,0 +1,10 @@
+name: An idea
+description: Something your Pi setup should do
+labels: [idea]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What should it do, and how would you use it?
+    validations:
+      required: true
