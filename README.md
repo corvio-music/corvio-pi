@@ -2,7 +2,7 @@
 
 **A DJ deck from a Raspberry Pi: no laptop.** A Pi 5, a small touch screen, any MIDI controller, and [Corvio DJ](https://github.com/corvio-music/corvio-dj), free and open source.
 
-> **Just started, 1 January 2027.** Corvio DJ builds and draws its screens on ARM computers with the Pi's system (Debian 13). It is usable at 1024 x 600, and too crowded at 800 x 480.
+> **Just started, 1 January 2027.** Corvio DJ builds, and passes its tests, on ARM computers with the Pi's system (Debian 13). It is usable at 1024 x 600, and too crowded at 800 x 480.
 > Nobody has run it on a real Pi yet. If you have one, [be the first](https://github.com/corvio-music/corvio-pi/issues/1).
 
 [Set it up](docs/SETUP.md) · [Parts to buy](docs/SETUP.md#parts) · [Help build it](CONTRIBUTING.md) · [What Pi DJs struggle with](docs/RESEARCH.md)

@@ -87,9 +87,9 @@ jobs:
         run: cargo test --locked -p corvio-core
       - name: Draw it on small screens
         if: success() || failure()
-        env:
-          CORVIO_STEPS: "dj;music:${{ github.workspace }}/demo;wait:1;size:1280,720;wait:1;shot:1280x720;size:1024,600;wait:1;shot:1024x600;size:800,480;wait:1;shot:800x480"
-        run: cargo test --locked -p corvio-app --lib look::look -- --exact --ignored --nocapture
+        run: |
+          export CORVIO_STEPS="dj;music:$PWD/demo;wait:2;size:1280,720;wait:1;double:Line by Line;wait:3;shot:1280x720;size:1024,600;wait:1;shot:1024x600;size:800,480;wait:1;shot:800x480"
+          cargo test --locked -p corvio-app --lib look::look -- --exact --ignored --nocapture
       - uses: actions/upload-artifact@v4
         if: success() || failure()
         with:
