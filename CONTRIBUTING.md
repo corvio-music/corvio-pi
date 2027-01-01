@@ -19,7 +19,7 @@ Say in the issue that you are on it. Questions: there, or **sumbass3** on Discor
 
 ## Where things go
 
-- **The program** is in [corvio-dj](https://github.com/pranavshantagiri/corvio-dj): decks, screens, sound. Its [guide](https://github.com/pranavshantagiri/corvio-dj/blob/main/CONTRIBUTING.md) says where to look.
+- **The program** is in [corvio-dj](https://github.com/corvio-music/corvio-dj): decks, screens, sound. Its [guide](https://github.com/corvio-music/corvio-dj/blob/main/CONTRIBUTING.md) says where to look.
 - **Everything around it** is here: setup, builds, images, parts, cases, circuit boards.
 
 ## Build it on a Pi
@@ -27,7 +27,7 @@ Say in the issue that you are on it. Questions: there, or **sumbass3** on Discor
 ```sh
 sudo apt install git build-essential pkg-config cmake libasound2-dev libxkbcommon-dev libwayland-dev libx11-dev libxcb1-dev
 curl https://sh.rustup.rs | sh
-git clone https://github.com/pranavshantagiri/corvio-dj && cd corvio-dj
+git clone https://github.com/corvio-music/corvio-dj && cd corvio-dj
 cargo run --release -p corvio-dj
 ```
 

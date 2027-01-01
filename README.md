@@ -1,6 +1,6 @@
 # Corvio Pi
 
-**A DJ deck from a Raspberry Pi: no laptop.** A Pi 5, a small touch screen, any MIDI controller, and [Corvio DJ](https://github.com/pranavshantagiri/corvio-dj), free and open source.
+**A DJ deck from a Raspberry Pi: no laptop.** A Pi 5, a small touch screen, any MIDI controller, and [Corvio DJ](https://github.com/corvio-music/corvio-dj), free and open source.
 
 > **Just started, 1 January 2027.** Corvio DJ builds and draws its screens on ARM computers with the Pi's system (Debian 13). It is usable at 1024 x 600, and too crowded at 800 x 480.
 > Nobody has run it on a real Pi yet. If you have one, [be the first](https://github.com/corvio-music/corvio-pi/issues/1).
@@ -53,7 +53,7 @@ What this one wants to add: two decks and a mixer on one small screen, **mixing 
 | [build.yml](.github/workflows/build.yml) | Builds and tests the program for the Pi |
 | [docs](docs) | Setup, parts, research |
 
-The program itself is in [corvio-dj](https://github.com/pranavshantagiri/corvio-dj). It plays files you own. Nothing from Spotify or YouTube.
+The program itself is in [corvio-dj](https://github.com/corvio-music/corvio-dj). It plays files you own. Nothing from Spotify or YouTube.
 
 ## Talk
 

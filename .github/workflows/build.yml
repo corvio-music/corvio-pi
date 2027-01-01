@@ -41,7 +41,7 @@ jobs:
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
       - uses: actions/checkout@v4
         with:
-          repository: pranavshantagiri/corvio-dj
+          repository: corvio-music/corvio-dj
           ref: ${{ inputs.ref || 'main' }}
       - uses: Swatinem/rust-cache@v2
         with:
@@ -77,7 +77,7 @@ jobs:
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
       - uses: actions/checkout@v4
         with:
-          repository: pranavshantagiri/corvio-dj
+          repository: corvio-music/corvio-dj
           ref: ${{ inputs.ref || 'main' }}
       - uses: Swatinem/rust-cache@v2
         with:
