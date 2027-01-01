@@ -5,6 +5,10 @@
 > **Just started, 1 January 2027.** Corvio DJ builds, and passes its tests, on ARM computers with the Pi's system (Debian 13). It is usable at 1024 x 600, and too crowded at 800 x 480.
 > Nobody has run it on a real Pi yet. If you have one, [be the first](https://github.com/corvio-music/corvio-pi/issues/1).
 
+![Two decks and a mixer at 1024 x 600, one with a song and its words under the wave](docs/screen-1024x600.png)
+
+*Drawn on an ARM computer at GitHub, at the size of a 7 inch screen. Not a photo of a Pi.*
+
 [Set it up](docs/SETUP.md) · [Parts to buy](docs/SETUP.md#parts) · [Help build it](CONTRIBUTING.md) · [What Pi DJs struggle with](docs/RESEARCH.md)
 
 ## Why
